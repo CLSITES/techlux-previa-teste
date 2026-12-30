@@ -16,3 +16,46 @@ footer{background:white;border-top:1px solid #ddd;padding:30px 20px;font-size:13
 dialog{border:0;border-radius:6px;box-shadow:0 8px 40px #0004;width:min(440px,90vw);padding:30px}dialog::backdrop{background:#0009}dialog h2{margin-top:0}dialog label{display:block;margin:20px 0 7px}dialog input{width:100%;border:1px solid #aaa;border-radius:5px;padding:12px}.fechar{float:right;border:0;background:none;font-size:26px}.erro{color:#bd1a2a;font-size:13px}
 .pagina{max-width:1200px;margin:30px auto;min-height:330px;padding:0 18px}.painel{background:white;border-radius:5px;padding:28px}.painel h1{font-size:26px}.painel p{color:#666}.painel a{color:#c5172b}.painel .botao{color:white}
 @media(max-width:800px){.cabecalho-inner{grid-template-columns:100px 1fr;grid-template-rows:auto;gap:10px}.marca{font-size:22px}.destaque-topo{display:none}.endereco,.menu,.controles{grid-column:1/-1}.menu,.controles{overflow:auto;justify-content:flex-start;padding:6px 0}.banner{min-height:250px}.banner h1{font-size:30px}.atalhos{grid-template-columns:1fr}.grade{grid-template-columns:repeat(2,1fr)}.categorias{grid-template-columns:repeat(3,1fr)}}
+/* Vitrines de teste: mantem os avisos e a grade na largura completa. */
+#ofertas > *, #produtos > * { grid-column: 1 / -1; }
+#ofertas, #produtos { background: #fff; border-radius: 6px; padding: 20px; }
+#ofertas .demo-grade, #produtos .demo-grade { width: 100%; }
+#ofertas .demo-grade a, #produtos .demo-grade a { transition: box-shadow .2s ease, transform .2s ease; }
+#ofertas .demo-grade a:hover, #produtos .demo-grade a:hover { box-shadow: 0 8px 24px #0002; transform: translateY(-3px); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; } }
+/* Destaque e atalhos da pagina inicial */
+.banner { overflow: hidden; background: linear-gradient(110deg,#171719,#7d1529 65%,#c33049); }
+.banner-inner { display:flex; align-items:center; justify-content:space-between; min-height:320px; padding:32px 18px 60px; gap:20px; }
+.banner-copy { max-width:510px; }
+.banner-copy h1 { font-size:42px; line-height:1.08; margin:14px 0; }
+.banner-copy p { margin:10px 0 18px; }
+.banner-visual { position:relative; width:min(40%,360px); height:240px; display:grid; place-items:center; border-radius:50%; background:radial-gradient(circle,#ffffff55,transparent 70%); }
+.banner-visual img { width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 14px 20px #0005); }
+.banner-visual span { position:absolute; bottom:0; right:0; padding:8px 12px; background:#fff; color:#9d2036; border-radius:20px; font-size:11px; font-weight:bold; }
+.atalhos { grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; background:transparent; box-shadow:none; margin-top:-42px; }
+.atalhos a { display:flex; flex-direction:column; align-items:stretch; min-height:200px; background:#fff; border:0; border-radius:6px; padding:16px; box-shadow:0 1px 4px #0002; transition:box-shadow .2s; }
+.atalhos a > span:not(.icone) { display:contents; }
+.atalhos a b { order:0; font-size:14px; }
+.atalhos a .icone { order:1; width:64px; height:64px; align-self:center; font-size:27px; margin:10px 0; }
+.atalhos a small { order:2; text-align:center; line-height:1.3; }
+.atalhos a strong { order:3; margin-top:auto; background:#fbe8ec; color:#a90d2c; padding:8px; text-align:center; border-radius:4px; }
+.atalhos a:hover { box-shadow:0 8px 22px #0003; }
+.secao { background:#fff; border-radius:6px; padding:20px; }
+#ofertas, #produtos { padding:0; }
+#ofertas .demo-grade, #produtos .demo-grade { display:grid; grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:calc((100% - 60px)/6); overflow-x:auto; gap:12px; scroll-snap-type:x proximity; }
+#ofertas .demo-grade a, #produtos .demo-grade a { scroll-snap-align:start; }
+@media (max-width:800px) { .atalhos { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:150px; overflow-x:auto; padding-bottom:12px; } .banner-inner { min-height:260px; } .banner-copy h1 { font-size:30px; } .banner-visual { width:35%; height:150px; } #ofertas .demo-grade, #produtos .demo-grade { grid-auto-columns:145px; } }
+/* Cadastro e acesso */
+.auth-box { max-width:440px; margin:32px auto; padding:36px; background:#fff; border-radius:6px; box-shadow:0 1px 3px #0002; }
+.auth-box h1 { margin:0 0 10px; font-size:24px; }
+.auth-box p { color:#555; }
+.auth-box label { display:block; margin:20px 0; font-size:14px; }
+.auth-box input { display:block; width:100%; margin-top:8px; padding:12px; border:1px solid #999; border-radius:5px; font:inherit; }
+.auth-box input:focus { outline:2px solid #c30049; outline-offset:1px; }
+.auth-actions { display:flex; gap:10px; }
+.auth-actions button, #auth-sair { flex:1; border:0; border-radius:5px; padding:13px; background:#c30049; color:#fff; font-weight:600; cursor:pointer; }
+.auth-actions button + button { background:#fce8ef; color:#9d0039; }
+.auth-actions button:disabled { opacity:.5; cursor:not-allowed; }
+#auth-form[hidden], #auth-user[hidden] { display:none; }
+#auth-status { min-height:1.5em; font-size:14px; }
+@media (max-width:600px) { .auth-box { margin:16px; padding:24px; } .auth-actions { flex-direction:column; } }
