@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TechLux Marketplace</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="cabecalho-inner">
+      <a class="marca" href="index.html" aria-label="TechLux, início">Tech<span>Lux</span></a>
+      <form class="busca" action="busca.html" method="get" role="search">
+        <input id="busca" name="q" type="search" placeholder="Buscar produtos, marcas e muito mais..." autocomplete="off" aria-label="Buscar produtos">
+        <button type="submit" aria-label="Buscar">⌕</button>
+        <div id="sugestoes" class="sugestoes" hidden></div>
+      </form>
+      <a class="destaque-topo" href="vender.html">Venda na TechLux <strong>Comece agora →</strong></a>
+      <button class="endereco" id="abrir-cep" type="button"><span>⌖</span><span>Enviar para<br><strong id="cep-atual">Informe seu CEP</strong></span></button>
+      <nav class="menu" aria-label="Navegação principal">
+        <details class="categorias-menu"><summary>Categorias</summary><div class="submenu"><a href="busca.html?cat=Eletrônicos">Eletrônicos</a><a href="busca.html?cat=Informática">Informática</a><a href="busca.html?cat=Celulares">Celulares</a><a href="busca.html?cat=Casa">Casa e decoração</a><a href="busca.html?cat=Moda">Moda</a><a href="busca.html?cat=Esportes">Esportes</a><a href="busca.html?cat=Beleza">Beleza</a><a href="busca.html?cat=Automotivo">Automotivo</a></div></details>
+        <a href="busca.html?ofertas=1">Ofertas</a><a href="busca.html">Produtos</a><a href="vender.html">Vender</a><a href="ajuda.html">Contato</a>
+      </nav>
+      <nav class="controles" aria-label="Sua conta"><a href="conta.html">Crie sua conta</a><a href="conta.html">Entre</a><a href="compras.html">Compras</a><a href="favoritos.html">Favoritos</a><a href="carrinho.html" aria-label="Carrinho">🛒 <span id="contador">0</span></a></nav>
+    </div>
+  </header>
+<main>
+  <section class="banner" aria-label="Destaques">
+    <div class="banner-inner"><p>TECHLUX MARKETPLACE</p><h1>Encontre o que você procura</h1><p>Descubra produtos e vendedores em um só lugar.</p><a class="botao claro" href="busca.html">Explorar produtos</a></div>
+  </section>
+  <div class="conteudo">
+    <section class="atalhos" aria-label="Comece por aqui">
+      <a href="conta.html"><span class="icone">♙</span><span><b>Entre na sua conta</b><small>Veja suas compras e favoritos</small></span><strong>Entrar</strong></a>
+      <a href="vender.html"><span class="icone">▣</span><span><b>Venda na TechLux</b><small>Crie seus anúncios</small></span><strong>Começar</strong></a>
+      <a href="busca.html"><span class="icone">⌕</span><span><b>Explore os produtos</b><small>Encontre o que você precisa</small></span><strong>Ver produtos</strong></a>
+    </section>
+    <section class="secao"><div class="secao-titulo"><h2>Ofertas para você</h2><a href="busca.html?ofertas=1">Ver todas as ofertas</a></div><div id="ofertas" class="grade"></div></section>
+    <section class="secao"><div class="secao-titulo"><h2>Descubra produtos</h2><a href="busca.html">Ver mais</a></div><div id="produtos" class="grade"></div></section>
+    <section class="secao"><h2>Explore por categoria</h2><div class="categorias"><a href="busca.html?categoria=Tecnologia">▣<span>Tecnologia</span></a><a href="busca.html?categoria=Casa">⌂<span>Casa</span></a><a href="busca.html?categoria=Moda">♧<span>Moda</span></a><a href="busca.html?categoria=Esportes">⚽<span>Esportes</span></a><a href="busca.html?categoria=Beleza">✦<span>Beleza</span></a><a href="busca.html">＋<span>Mais categorias</span></a></div></section>
+  </div>
+</main>
+<footer><div><a href="ajuda.html">Ajuda</a><a href="vender.html">Vender</a><a href="conta.html">Minha conta</a><p>TechLux Marketplace</p></div></footer>
+<dialog id="dialog-cep"><form id="form-cep"><button class="fechar" type="button" aria-label="Fechar">×</button><h2>Informe seu CEP</h2><p>Use seu CEP para ver informações de entrega.</p><label for="input-cep">CEP</label><input id="input-cep" inputmode="numeric" maxlength="9" placeholder="00000-000" required><p class="erro" id="erro-cep" role="alert"></p><button class="botao" type="submit">Continuar</button></form></dialog>
+</body>
+</html>
